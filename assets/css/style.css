@@ -1,0 +1,75 @@
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header styling */
+.hotel-header {
+  background-color: #fff;
+  padding: 20px;
+  border-bottom: 2px solid #dee2e6;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.rating {
+  font-size: 1.2rem;
+  color: #ffc107;
+}
+
+/* Tab styling */
+.nav-pills .nav-link {
+  background-color: #e9ecef;
+  color: #343a40;
+  border-radius: 50px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.nav-pills .nav-link:hover {
+  background-color: #d0d0d0;
+}
+
+/* Card styling */
+.card {
+  border-left: 5px solid #007bff;
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+.menu-img {
+  max-width: 100px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.btn-success {
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .card-body {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .menu-img {
+    margin-left: 10px;
+    margin-top: 10px;
+  }
+}
