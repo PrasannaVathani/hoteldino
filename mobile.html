@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enter Mobile Number</title>
+
+  <style>
+    /* ================================
+       CSS FOR MOBILE PAGE (mobile.html)
+       ================================ */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      background: #000 url('assets/images/logo.png') no-repeat center center;
+      background-size: 640px; /* same size and look as previous page */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dim overlay to reduce image brightness */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* adjust opacity (0.4 lighter → 0.7 darker) */
+  z-index: -1;
+}
+
+    .content {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 340px;
+      color: #222;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    h2, h3 {
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: #000;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-top: 15px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .input-group span {
+      background-color: #f3f3f3;
+      padding: 12px;
+      font-size: 16px;
+      color: #333;
+      border-right: 1px solid #ccc;
+    }
+
+    .input-group input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff7b00;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e56a00;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    /* OTP Section */
+    .otp-box {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .otp-box input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      text-align: center;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .resend {
+      color: #ff6600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 10px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      body {
+        background-size: 50%;
+      }
+
+      .content {
+        max-width: 300px;
+        padding: 20px 15px;
+      }
+
+      h2, h3 {
+        font-size: 18px;
+      }
+
+      input, button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="content">
+    <h2>Enter Mobile Number</h2>
+
+    <div class="input-group">
+      <span>+91</span>
+      <input
+        type="tel"
+        id="mobile"
+        name="mobile"
+        placeholder="Enter mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        required
+      />
+    </div>
+
+    <button id="requestOtpBtn">Request OTP</button>
+    <p class="note">We’ll send an OTP to verify your number.</p>
+
+    <!-- OTP BOX -->
+    <div class="otp-box" id="otpBox">
+      <h3>Enter OTP</h3>
+      <input type="text" id="otp" name="otp" placeholder="Enter OTP" maxlength="6" required />
+      <button id="verifyOtpBtn">Verify</button>
+      <p class="resend" id="resendOtp">Resend OTP</p>
+    </div>
+  </div>
+
+  <script>
+    // Show OTP box after clicking Request OTP
+    document.getElementById("requestOtpBtn").addEventListener("click", function() {
+      const mobile = document.getElementById("mobile").value.trim();
+      if (mobile.match(/^[0-9]{10}$/)) {
+        document.getElementById("otpBox").style.display = "block";
+      } else {
+        alert("Please enter a valid 10-digit mobile number.");
+      }
+    });
+
+    // Redirect after verifying OTP
+    document.getElementById("verifyOtpBtn").addEventListener("click", function() {
+      const otp = document.getElementById("otp").value.trim();
+      if (otp.match(/^[0-9]{4,6}$/)) {
+        window.location.href = "menu.html";
+      } else {
+        alert("Please enter a valid OTP.");
+      }
+    });
+
+    // Resend OTP alert
+    document.getElementById("resendOtp").addEventListener("click", function() {
+      alert("OTP resent successfully!");
+    });
+  </script>
+</body>
+</html>
